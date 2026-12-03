@@ -5,18 +5,18 @@
 
 ## 1 · 分层铁律(防 AI 提前跳阶段)
 
-- **需求阶段(discover-spec)** 写 WHAT / WHY + 页面与功能(功能,非 UI 视觉)+ 跨切面决策 + **技术方案建议**(架构方向 / 复用现成 GitHub / API 选型,到"知道搭在谁肩膀上"为止)。**不写**:UI 视觉(配色/布局/组件)、完整代码、锁死的实现细节。
-- **设计**:不在本套件内手写。交给外部 AI 设计工具:`spec.md + 风格参考 → Claude Design / Open Design / Codex Product Design → 设计稿`。
-- **技术阶段(tech-spec,可选·复杂项目)** 把 discover-spec 的技术建议**深化**为可执行蓝图:架构决策(ADR)、数据模型、接口契约、原子任务。solo / 简单项目可跳过,直接 `spec → coding agent`。
+- **需求阶段(discover-spec)** 写 WHAT / WHY + 页面与功能(功能,非 UI 视觉)+ 跨切面决策 + **技术可行性初判**(每个功能一句话:大概靠什么、有没有现成轮子、难度量级)。**不写**:UI 视觉(配色/布局/组件)、架构与选型、数据模型、接口、代码。
+- **设计阶段(design-flow)** 人挑、AI 画,交出 `design/` 文件夹。画图可以用外部 skill 或工具;**内容只能来自 spec**,不许编。
+- **技术阶段(tech-spec)** 找出最可能做不出来的几件事,先查透、先小试,再定架构、选型、数据模型、接口契约和原子任务。深浅由 `sdd-orchestrate` 判档;轻档小改动可以跳过(见第 6 条)。
 
-> 边界(v0.3):一份够厚的 `spec.md` 是中心。设计交外部工具、开发交 coding agent、深度技术蓝图(tech-spec)只在复杂项目才做。需求阶段给技术方向建议,但不写代码 / 不锁实现 / 不碰 UI 视觉。
+> 边界(v0.9):一份够厚的 `spec.md` 是中心,给 AI 用;用户看的是一页 `confirm.md`。设计归 design-flow,技术判断全归 tech-spec,开发交 coding agent。需求阶段只判"做不做得了",不谈"怎么做"。
 
 一旦看到越界内容(需求里出现 UI 配色/布局/组件、或完整代码),停下并打回。
 
 ## 2 · 强制引用(唯一合法输入)
 
-- 外部设计工具、coding agent、`tech-spec` 的唯一合法输入都是已批准的 `spec.md`(及可选的设计稿)。无 `spec.md` 则拒绝开工,先回 discover-spec。
-- `tech-spec` 接力 `spec.md` 的「核心技术实现方案」段去深化,不从零另起。
+- design-flow、`tech-spec`、coding agent 的唯一合法输入都是已批准的 `spec.md`,要出界面的再加定稿的 `design/`。对不上时:功能听 spec,外观听 `design/pages/`,没画到的听 `DESIGN.md`。无 `spec.md` 则拒绝开工,先回 discover-spec。
+- `tech-spec` 从 `spec.md` 的「技术可行性初判」和核心动线接着做,不从零另起。
 - 每份派生产物在文首用一行声明来源:`> source: docs/sdd/<slug>/spec.md`。
 - commit 时引用对应 spec 段落 ID。
 
@@ -30,6 +30,7 @@
 
 - 每个阶段产物落盘后,**停下**,显式请用户 review 并批准,才进下一阶段。
 - 不允许一口气从需求冲到代码。这是硬门,不可压缩。
+- **难点小实验不算跳阶段**:tech-spec 为了回答"这件事做不做得出来"可以写一小段代码去试。条件是只放 `docs/sdd/<slug>/spikes/`,只回答一个问题,试完不搬进正式代码。
 
 ## 5 · 禁止擅自加抽象(Phase -1 gate)
 
