@@ -213,19 +213,70 @@ for s in sdd-suite/skills/*/; do ln -s "$(pwd)/$s" ~/.claude/skills/"$(basename 
 
 ## 快速开始
 
-装好后,在任意项目里。**装了 plugin,每个 skill 自动就是一条 slash 命令**(带 `sdd-suite:` 前缀,不用自己封装):
+复制一段,把括号里的换成你的。**没有的写"没有",不用编。**
+
+**① 想清楚:discover-spec**
 ```
-/sdd-suite:discover-spec 一个给独立开发者记账的工具    # ① 从零 idea     → spec.md
-/sdd-suite:discover-spec 复刻 Truity 做个在线测试站     # ① 对标已验证产品 → spec.md
-/sdd-suite:design-flow                                 # ② spec 点头后   → design/
-/sdd-suite:tech-spec                                   # ③ 设计定稿后    → 技术方案 + tasks.md + plan.md
-/sdd-suite:gen-plan                                    # 旁挂:只重排计划
+用 discover-spec,帮我把这个产品想清楚。
+我想做:(一句话,给谁用,解决什么)
+照着学的产品:(网址。没有就写"没有")
+抄的地方:(没有就写"没有"。有就贴截图,加一句描述:抄什么)
+改的地方:(没有就写"没有"。有就贴截图,加一句描述:改成什么,为什么)
+已经定了的:(名字、国家、语言、价格。没定就写"你给建议")
 ```
-- 也可以**不打命令**,直接说"帮我写个 X 的 spec",`discover-spec` 会按 description 自动触发。
-- 嫌前缀长、或想在 Codex / opencode / Kimi / pi 上也能调起?见下方「短名命令 · 一键装到各 agent」。
-- 流程:`discover-spec` 逼问 + 给建议 → 落成 `spec.md` 停下等你 review;点头后 `design-flow` 出设计,三次点头;再由 `tech-spec` 一步做完技术方案与计划,中间两道确认门,门 2 点头后按档位开干。
+- 它问你:一次 2 到 3 个问题。不会答就说"你给建议,说理由"
+- 它交出:`spec.md`(给 AI 看)、`confirm.md`(一页,给你看)
+- 你点头:看完 `confirm.md`,说"定了",或"第 4 块的价格改成……"
+
+**② 出设计:design-flow**
+```
+用 design-flow,帮我出设计。
+喜欢的网站:(贴它的 design.md。没有就写"没有,出 3 套让我挑")
+绝对不要:(……没想好就不写)
+```
+- 它问你:第一次问装不装品味 skill,再问 5 个选择题
+- 你回:`1A 2B 3你帮我定 4A 5不要紫色渐变`
+- 要改就说:哪里、怎么不对、想要什么
+
+首页满意之后:
+```
+首页定了,接着画核心功能页和结果页。
+工具照这几条:(没有就写"没有")
+报告照这几段:(没有就写"没有")
+```
+- 它交出:`design/` 文件夹。首页、核心功能页、全部页面,你各点一次头
+
+**③ 找难点,排任务:tech-spec**
+```
+用 tech-spec,帮我找难点,再排任务。
+用户在哪个国家:(……)
+每个月最多花:(……元)
+已经有的账号:(例如 Stripe、Cloudflare。没有就写"没有"。不要贴密钥)
+我用的写代码工具:(Claude Code / Codex / Antigravity / Kimi Code / ZCode / Trae)
+```
+- 第一次停下(交出 `explain.md`),你回:"难点我认,排任务"。不放心就问"这条你试过吗,给我看看"
+- 第二次停下(交出 `plan.md`、`tasks.md`),你回:"计划我认,开工"
+
+### 不用每次都点名
+
+| 情况 | 你说什么 |
+| --- | --- |
+| 同一个对话往下走 | "定了" |
+| 换了新对话 | "继续上次的项目,我做到哪一步了?" |
+| 开始新产品 | "帮我把这个产品想清楚" |
+| 它没叫起来 | 自己选:Claude Code、Antigravity、Trae 输入 `/`;Codex、ZCode 输入 `$`;Kimi Code 输入 `/skill:discover-spec` |
+
+想更省事,每个项目贴一次:
+```
+把这条写进项目说明书:做产品、出设计、排任务的时候,你自己选对应的 skill,不用我点名。每一步开始先说你用的是哪个,做完停下来等我点头,再告诉我下一步。
+```
+
+- 装了插件,也可以打命令:`/sdd-suite:discover-spec`、`/sdd-suite:design-flow`、`/sdd-suite:tech-spec`、`/sdd-suite:gen-plan`(只重排计划)。
+- 嫌前缀长,看下方「短名命令 · 一键装到各 agent」。
 
 ## 更新(已经装过旧版的)
+
+v0.9.1 的变化:触发词挪到每个 skill 简介的最前面(有的工具会截短简介);快速开始换成能直接复制的 prompt;`check-design.mjs` 不再把 `页面--状态.html` 误认成颜色变量。
 
 v0.9 的变化,起因是两个真实项目暴露的问题:
 

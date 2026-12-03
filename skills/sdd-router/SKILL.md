@@ -1,6 +1,6 @@
 ---
 name: sdd-router
-description: SDD 套件的入口与路由。读取已落盘的中间态,判断用户该进 discover-spec(需求)、进 design-flow(设计)、进 tech-spec(一步出技术方案 + 落地计划)还是直接开发,或交给 sdd-orchestrate 编排;计划要推倒重排时才路由到 gen-plan。Use when starting to build a product or feature, when unsure which step to take, or when resuming an in-progress SDD project. 触发词:做个产品 / 开发新功能 / 从需求开始 / 立项 / 写 spec / 技术方案 / 架构 / SDD / 需求评审 / 继续上次的项目。
+description: SDD 套件的入口与路由。触发词:继续上次的项目 / 我做到哪一步了 / 做个产品 / 开发新功能 / 从需求开始 / 立项 / 写 spec / 技术方案 / 架构 / SDD / 需求评审。读取已落盘的中间态,判断用户该进 discover-spec(需求)、进 design-flow(设计)、进 tech-spec(一步出技术方案 + 落地计划)还是直接开发,或交给 sdd-orchestrate 编排;计划要推倒重排时才路由到 gen-plan。Use when starting to build a product or feature, when unsure which step to take, or when resuming an in-progress SDD project.
 ---
 
 # SDD Router

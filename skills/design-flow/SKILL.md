@@ -1,6 +1,6 @@
 ---
 name: design-flow
-description: 设计阶段(spec 之后、tech-spec 之前)。读已批准的 spec.md,用 5 个选择题问清用户要什么,先出首页,改到满意,再出核心功能页,最后出全部页面,交出 design/ 文件夹(每页 HTML、tokens.css、DESIGN.md、图片图标、截图)。两条路:用户有喜欢的网站的 design.md,就照它改出 1 套;没有参考,就用 oil-ui、Impeccable、UI UX Pro Max、frontend-design 或 Codex Product Design 出 3 套,挑 1 套。对所有产品通用。Use when an approved spec.md exists and the product needs UI, before tech-spec, or when docs/sdd/<slug>/design/ is missing or incomplete. 触发词:出设计 / 设计稿 / 出 UI / 首页长什么样 / 界面 / 视觉 / 配色 / 风格 / 参考网站 / design.md / 设计定稿。不管需求(那是 discover-spec),不管技术方案和写代码(那是 tech-spec 和开发)。
+description: 设计阶段(spec 之后、tech-spec 之前)。触发词:帮我出设计 / 出设计 / 设计稿 / 出 UI / 首页长什么样 / 界面 / 视觉 / 配色 / 风格 / 参考网站 / design.md / 设计定稿。读已批准的 spec.md,用 5 个选择题问清用户要什么,先出首页,改到满意,再出核心功能页,最后出全部页面,交出 design/ 文件夹(每页 HTML、tokens.css、DESIGN.md、图片图标、截图)。两条路:用户有喜欢的网站的 design.md,就照它改出 1 套;没有参考,就用 oil-ui、Impeccable、UI UX Pro Max、frontend-design 或 Codex Product Design 出 3 套,挑 1 套。对所有产品通用。Use when an approved spec.md exists and the product needs UI, before tech-spec, or when docs/sdd/<slug>/design/ is missing or incomplete. 不管需求(那是 discover-spec),不管技术方案和写代码(那是 tech-spec 和开发)。
 ---
 
 # design-flow · 人来挑,AI 来画

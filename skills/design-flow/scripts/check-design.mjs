@@ -94,7 +94,7 @@ if (mode === 'pack') {
     const t = read(dm);
     [['颜色', /颜色|color/i], ['字体', /字体|typograph|font/i], ['间距', /间距|spacing/i], ['组件', /组件|按钮|component|button/i], ['不能做', /不能做|不许|不要|don'?t/i]].forEach(([n, re]) => { if (!re.test(t)) fails.push(`DESIGN.md 没写「${n}」`); });
     if (t.length < 600) fails.push(`DESIGN.md 只有 ${t.length} 个字,没画到的地方照不了`);
-    const miss = [...new Set([...t.matchAll(/`?(--[a-z][\w-]+)/g)].map((m) => m[1]))].filter((n) => names.length && !names.includes(n) && !/-$/.test(n));
+    const miss = [...new Set([...t.matchAll(/(?<![\w-])(--[a-z][\w-]+)/g)].map((m) => m[1]))].filter((n) => names.length && !names.includes(n) && !/-$/.test(n));
     if (miss.length) fails.push(`DESIGN.md 提到了 tokens.css 里没有的变量:${miss.slice(0, 5).join('、')}`);
   }
   const bf = join(d, 'brief.md');

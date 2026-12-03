@@ -1,6 +1,6 @@
 ---
 name: discover-spec
-description: 产品需求与方案制定(第一阶段)。支持三种入口(一个新想法、一个要复刻的竞品、或给已有产品新增的功能),通过结构化提问 / 逆向 / 竞品分析 / 主动技术研究,收敛成一份给 AI 照着做的 spec.md 和一页给用户拍板的 confirm.md:战略立项 + 产品形态与分发(SEO/GEO)+ 品牌与产品体系 + 页面与功能清单 + 跨切面决策(多语言/账号/支付…)+ 技术可行性粗判(靠什么实现 / 有没有现成轮子 / 难度量级,详细选型与架构交给 tech-spec)+ 带真实样例的验收标准 AC。Use when starting requirements for a product or feature, whether from a raw idea, by cloning a validated competitor, or by discovering new features through competitive analysis, or when docs/sdd/<slug>/spec.md does not yet exist. 触发词:做个产品 / 新想法 / 这个功能 / 加功能 / 复刻 / 竞品 / 对标 / 写需求 / PRD / 验收标准 / 立项 / 定位 / 品牌 / SEO / GEO / 分发 / 页面 / 功能清单 / 多语言。技术架构 / 选型 / 数据模型 / 接口契约不在这一步,那是 tech-spec(spec + 设计稿之后)。不要用于纯 UI 视觉设计(那是 design-flow)。
+description: 产品需求与方案制定(第一阶段),把想法想清楚。触发词:帮我把这个产品想清楚 / 做个产品 / 新想法 / 这个功能 / 加功能 / 复刻 / 竞品 / 对标 / 写需求 / PRD / 验收标准 / 立项 / 定位 / 品牌 / SEO / GEO / 分发 / 页面 / 功能清单 / 多语言。支持三种入口(一个新想法、一个要复刻的竞品、或给已有产品新增的功能),通过结构化提问 / 逆向 / 竞品分析 / 主动技术研究,收敛成一份给 AI 照着做的 spec.md 和一页给用户拍板的 confirm.md:战略立项 + 产品形态与分发(SEO/GEO)+ 品牌与产品体系 + 页面与功能清单 + 跨切面决策(多语言/账号/支付…)+ 技术可行性粗判(靠什么实现 / 有没有现成轮子 / 难度量级,详细选型与架构交给 tech-spec)+ 带真实样例的验收标准 AC。Use when starting requirements for a product or feature, whether from a raw idea, by cloning a validated competitor, or by discovering new features through competitive analysis, or when docs/sdd/<slug>/spec.md does not yet exist. 技术架构 / 选型 / 数据模型 / 接口契约不在这一步,那是 tech-spec(spec + 设计稿之后)。不要用于纯 UI 视觉设计(那是 design-flow)。
 ---
 
 # discover-spec · 需求与方案制定

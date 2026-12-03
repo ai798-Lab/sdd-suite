@@ -1,6 +1,6 @@
 ---
 name: tech-spec
-description: 技术方案 + 落地计划(spec + 设计稿之后的必经一步,一步做完)。以全栈工程师的视角读已批准的 spec.md 与设计稿:先把核心动线从用户点按钮走到看见结果,挑出 3 到 5 件最可能做不出来的事,逐件查透官方限制、价格和别人踩过的坑,再用真实服务做最小实验,试完才定方案;登录、数据库这类常规活走默认方案,一句话带过。产出难点卡、选型与 ADR、数据模型、接口契约,再拆成原子化可并行的 tasks.md + 批次编排 plan.md,并编排 git worktree 并行执行清单。技术判断自己做,不甩给用户。中途两道用户确认门:门 1 用外行能复述的大白话讲清「难在哪 / 怎么解决 / 试出来什么 / 花多少 / 不行怎么办」,门 2 讲清「哪些能并行 / 总共几步 / 每步产出什么」。适用于所有类型的产品。Use after spec.md is approved and design exists, to find and de-risk the hard parts, then produce the technical solution and the executable task plan in one pass. 触发词:技术方案 / 技术难点 / 能不能做出来 / 可行性 / 架构 / 选型 / 技术栈 / 数据模型 / 数据库 / 接口 / API 契约 / 用什么技术 / 部署 / 成本评估 / 拆任务 / 开发计划 / 怎么开干。需要 spec.md 作为输入,强烈建议附设计稿。
+description: 技术方案 + 落地计划(spec + 设计稿之后的必经一步,一步做完)。触发词:找难点 / 排任务 / 技术方案 / 技术难点 / 能不能做出来 / 可行性 / 架构 / 选型 / 技术栈 / 数据模型 / 数据库 / 接口 / API 契约 / 用什么技术 / 部署 / 成本评估 / 拆任务 / 开发计划 / 怎么开干。以全栈工程师的视角读已批准的 spec.md 与设计稿:先把核心动线从用户点按钮走到看见结果,挑出 3 到 5 件最可能做不出来的事,逐件查透官方限制、价格和别人踩过的坑,再用真实服务做最小实验,试完才定方案;登录、数据库这类常规活走默认方案,一句话带过。产出难点卡、选型与 ADR、数据模型、接口契约,再拆成原子化可并行的 tasks.md + 批次编排 plan.md,并编排 git worktree 并行执行清单。技术判断自己做,不甩给用户。中途两道用户确认门:门 1 用外行能复述的大白话讲清「难在哪 / 怎么解决 / 试出来什么 / 花多少 / 不行怎么办」,门 2 讲清「哪些能并行 / 总共几步 / 每步产出什么」。适用于所有类型的产品。Use after spec.md is approved and design exists, to find and de-risk the hard parts, then produce the technical solution and the executable task plan in one pass. 需要 spec.md 作为输入,强烈建议附设计稿。
 ---
 
 # tech-spec · 技术方案与落地计划
